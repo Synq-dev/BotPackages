@@ -62,19 +62,19 @@ export const packages: Package[] = [
 export default function PackagesSection({ onBuyNow }: PackagesSectionProps) {
   return (
     <section id="packages" className="py-20 md:py-32 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/50 to-transparent -z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent -z-10" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="text-center mb-12 md:mb-16">
+        <div className="text-center mb-16">
           <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
             Choose Your Perfect Package
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            All packages include domain, VPS server, premium templates, and complete setup. Pick the one that fits your needs.
+            All packages include domain, VPS server, premium templates, and complete setup. Select the plan that matches your project needs.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {packages.map((pkg) => (
             <PackageCard key={pkg.id} pkg={pkg} onBuyNow={onBuyNow} />
           ))}

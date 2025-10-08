@@ -36,66 +36,72 @@ export default function PackageCard({ pkg, onBuyNow }: PackageCardProps) {
 
   return (
     <Card 
-      className={`relative p-6 md:p-8 border-t-4 ${accentColorMap[pkg.accentColor]} hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col h-full`}
+      className={`relative p-8 border-t-4 ${accentColorMap[pkg.accentColor]} hover:shadow-2xl transition-all duration-300 flex flex-col h-full group`}
       data-testid={`card-package-${pkg.id}`}
     >
       {pkg.popular && (
         <Badge 
-          className="absolute -top-3 left-1/2 -translate-x-1/2 bg-chart-2 text-white px-4 py-1"
+          className="absolute -top-3 left-1/2 -translate-x-1/2 bg-chart-2 text-white px-4 py-1 shadow-lg"
           data-testid="badge-popular"
         >
           Most Popular
         </Badge>
       )}
 
-      <div className={`absolute inset-0 bg-gradient-to-br ${accentBgMap[pkg.accentColor]} to-transparent opacity-50 rounded-lg -z-10`} />
+      <div className={`absolute inset-0 bg-gradient-to-br ${accentBgMap[pkg.accentColor]} to-transparent opacity-30 rounded-lg -z-10 group-hover:opacity-40 transition-opacity`} />
 
       <div className="space-y-6 flex-1 flex flex-col">
-        <div>
-          <h3 className="text-2xl font-semibold mb-2" data-testid={`text-package-name-${pkg.id}`}>
+        <div className="text-center pb-6 border-b border-border/50">
+          <h3 className="text-2xl font-bold mb-3" data-testid={`text-package-name-${pkg.id}`}>
             {pkg.name}
           </h3>
-          <div className="flex items-baseline gap-2">
-            <span className="text-4xl md:text-5xl font-bold" data-testid={`text-price-${pkg.id}`}>
+          <div className="flex items-baseline justify-center gap-2">
+            <span className="text-5xl font-bold" data-testid={`text-price-${pkg.id}`}>
               ${pkg.price}
             </span>
-            <span className="text-muted-foreground">one-time</span>
+            <span className="text-muted-foreground text-sm">one-time</span>
           </div>
         </div>
 
         <div className="space-y-4 flex-1">
           <div className="space-y-3">
             <div className="flex items-start gap-3">
-              <Check className="w-5 h-5 text-chart-2 mt-0.5 flex-shrink-0" />
-              <div>
-                <div className="font-medium">Domain</div>
+              <div className="w-5 h-5 rounded-full bg-chart-2/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <Check className="w-3 h-3 text-chart-2" />
+              </div>
+              <div className="flex-1">
+                <div className="font-medium text-sm">Domain</div>
                 <div className="text-sm text-muted-foreground">{pkg.domain}</div>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <Check className="w-5 h-5 text-chart-2 mt-0.5 flex-shrink-0" />
-              <div>
-                <div className="font-medium">VPS Server</div>
+              <div className="w-5 h-5 rounded-full bg-chart-2/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <Check className="w-3 h-3 text-chart-2" />
+              </div>
+              <div className="flex-1">
+                <div className="font-medium text-sm">VPS Server</div>
                 <div className="text-sm text-muted-foreground">{pkg.vps}</div>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <Check className="w-5 h-5 text-chart-2 mt-0.5 flex-shrink-0" />
-              <div>
-                <div className="font-medium">Premium Templates</div>
+              <div className="w-5 h-5 rounded-full bg-chart-2/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                <Check className="w-3 h-3 text-chart-2" />
+              </div>
+              <div className="flex-1">
+                <div className="font-medium text-sm">Premium Templates</div>
                 <div className="text-sm text-muted-foreground">{pkg.templates}</div>
               </div>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-border">
-            <div className="font-medium mb-3">Extras Included:</div>
+          <div className="pt-4">
+            <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Extras Included</div>
             <ul className="space-y-2">
-              {pkg.extras.map((extra, idx) => (
+              {pkg.extras.slice(0, 4).map((extra, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <Check className="w-4 h-4 text-chart-2 mt-1 flex-shrink-0" />
+                  <Check className="w-4 h-4 text-chart-2/70 mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-muted-foreground">{extra}</span>
                 </li>
               ))}
@@ -109,7 +115,7 @@ export default function PackageCard({ pkg, onBuyNow }: PackageCardProps) {
           onClick={() => onBuyNow(pkg)}
           data-testid={`button-buy-${pkg.id}`}
         >
-          Buy Now
+          Get Started
           <ExternalLink className="ml-2 h-4 w-4" />
         </Button>
       </div>

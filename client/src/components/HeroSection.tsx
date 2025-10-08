@@ -21,7 +21,7 @@ export default function HeroSection({ onCTAClick }: HeroSectionProps) {
           <div className="space-y-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
               <div className="w-2 h-2 bg-chart-2 rounded-full animate-pulse" />
-              <span className="text-sm font-medium text-muted-foreground">500+ Bots Deployed • 24/7 Support</span>
+              <span className="text-sm font-medium text-muted-foreground">Digital Products • Instant Delivery</span>
             </div>
 
             <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
@@ -32,7 +32,7 @@ export default function HeroSection({ onCTAClick }: HeroSectionProps) {
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl">
-              Premium setup: domain, VPS, templates, and digital resources. Everything you need to launch your Discord bot in minutes, not days.
+              Complete development packages with domain, VPS server, premium templates, and professional resources. Get everything you need to build and deploy your Discord bot.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -51,25 +51,26 @@ export default function HeroSection({ onCTAClick }: HeroSectionProps) {
                 variant="outline"
                 className="text-lg px-8 py-6 backdrop-blur-sm"
                 data-testid="button-learn-more"
+                onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Learn More
               </Button>
             </div>
 
-            <div className="flex items-center gap-8 pt-4">
+            <div className="flex items-center gap-8 pt-4 flex-wrap">
               <div>
-                <div className="text-3xl font-bold text-foreground">500+</div>
-                <div className="text-sm text-muted-foreground">Bots Deployed</div>
+                <div className="text-3xl font-bold text-foreground">3</div>
+                <div className="text-sm text-muted-foreground">Packages</div>
+              </div>
+              <div className="w-px h-12 bg-border" />
+              <div>
+                <div className="text-3xl font-bold text-foreground">Instant</div>
+                <div className="text-sm text-muted-foreground">Delivery</div>
               </div>
               <div className="w-px h-12 bg-border" />
               <div>
                 <div className="text-3xl font-bold text-foreground">24/7</div>
                 <div className="text-sm text-muted-foreground">Support</div>
-              </div>
-              <div className="w-px h-12 bg-border" />
-              <div>
-                <div className="text-3xl font-bold text-foreground">99.9%</div>
-                <div className="text-sm text-muted-foreground">Uptime</div>
               </div>
             </div>
           </div>

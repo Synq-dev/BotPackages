@@ -42,10 +42,10 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="py-20 md:py-32 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-card/50 to-transparent -z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent -z-10" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="text-center mb-12 md:mb-16">
+        <div className="text-center mb-16">
           <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
             Get in Touch
           </h2>
