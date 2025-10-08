@@ -19,7 +19,7 @@ export const packages: Package[] = [
       'Hosting setup scripts',
       'Optional SSL/HTTPS'
     ],
-    paymentLink: 'https://oxapay.com/payment/starter-package',
+    paymentLink: 'https://pay.oxapay.com/14327437',
   },
   {
     id: 'advanced',
@@ -36,7 +36,7 @@ export const packages: Package[] = [
       'SSL/HTTPS ready',
       'Optional analytics/logging'
     ],
-    paymentLink: 'https://oxapay.com/payment/advanced-package',
+    paymentLink: 'https://pay.oxapay.com/10216056',
     popular: true,
   },
   {
@@ -55,7 +55,7 @@ export const packages: Package[] = [
       'CI/CD templates',
       'Cloud backup scripts'
     ],
-    paymentLink: 'https://oxapay.com/payment/pro-package',
+    paymentLink: 'https://pay.oxapay.com/12393113',
   },
 ];
 

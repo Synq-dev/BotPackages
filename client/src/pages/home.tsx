@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import HeroSection from '@/components/HeroSection';
 import PackagesSection from '@/components/PackagesSection';
 import FeaturesSection from '@/components/FeaturesSection';
@@ -15,8 +15,15 @@ export default function HomePage() {
   };
 
   const handleBuyNow = (pkg: Package) => {
+    console.log('Selected package:', pkg.name, 'Payment Link:', pkg.paymentLink);
     setSelectedPackage(pkg);
     setIsPaymentModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsPaymentModalOpen(false);
+    // Reset selectedPackage after modal animation completes
+    setTimeout(() => setSelectedPackage(null), 300);
   };
 
   return (
@@ -28,7 +35,7 @@ export default function HomePage() {
       
       <PaymentModal
         isOpen={isPaymentModalOpen}
-        onClose={() => setIsPaymentModalOpen(false)}
+        onClose={handleCloseModal}
         selectedPackage={selectedPackage}
       />
 

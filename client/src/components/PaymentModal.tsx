@@ -1,5 +1,7 @@
-import { ExternalLink, X } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
   Dialog,
   DialogContent,
@@ -8,6 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Package } from './PackageCard';
+import { useToast } from '@/hooks/use-toast';
 
 interface PaymentModalProps {
   isOpen: boolean;
@@ -16,20 +19,73 @@ interface PaymentModalProps {
 }
 
 export default function PaymentModal({ isOpen, onClose, selectedPackage }: PaymentModalProps) {
+  const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const { toast } = useToast();
+
   if (!selectedPackage) return null;
 
+  const validateEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setEmail(value);
+    if (emailError && validateEmail(value)) {
+      setEmailError('');
+    }
+  };
+
   const handleProceed = () => {
+    if (!email.trim()) {
+      setEmailError('Email is required for delivery');
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      setEmailError('Please enter a valid email address');
+      return;
+    }
+
+    // Store email for delivery
+    localStorage.setItem('customerEmail', email);
+    
+    console.log('Proceeding to payment:', {
+      package: selectedPackage.name,
+      price: selectedPackage.price,
+      paymentLink: selectedPackage.paymentLink,
+      email: email
+    });
+    
+    toast({
+      title: 'Email saved!',
+      description: 'Redirecting to payment...',
+    });
+
+    // Redirect to payment
     window.open(selectedPackage.paymentLink, '_blank');
+    
+    // Reset and close
+    setEmail('');
+    setEmailError('');
+    onClose();
+  };
+
+  const handleClose = () => {
+    setEmail('');
+    setEmailError('');
     onClose();
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md" data-testid="modal-payment">
         <DialogHeader>
           <DialogTitle className="text-2xl">Confirm Your Purchase</DialogTitle>
           <DialogDescription>
-            You're about to purchase the {selectedPackage.name}
+            Enter your email to receive the {selectedPackage.name}
           </DialogDescription>
         </DialogHeader>
 
@@ -63,9 +119,33 @@ export default function PaymentModal({ isOpen, onClose, selectedPackage }: Payme
             </div>
           </div>
 
+          <div className="space-y-2">
+            <label htmlFor="delivery-email" className="text-sm font-medium flex items-center gap-2">
+              <Mail className="w-4 h-4" />
+              Email for Product Delivery
+            </label>
+            <Input
+              id="delivery-email"
+              type="email"
+              placeholder="your@email.com"
+              value={email}
+              onChange={handleEmailChange}
+              className={emailError ? 'border-destructive' : ''}
+              data-testid="input-delivery-email"
+            />
+            {emailError && (
+              <p className="text-sm text-destructive" data-testid="text-email-error">
+                {emailError}
+              </p>
+            )}
+            <p className="text-xs text-muted-foreground">
+              Your digital products will be delivered to this email address within 24 hours after payment confirmation.
+            </p>
+          </div>
+
           <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
             <p className="text-sm text-muted-foreground">
-              You'll be redirected to OxaPay for secure payment processing. After payment, you'll receive setup instructions via email within 24 hours.
+              You'll be redirected to OxaPay for secure payment processing. After payment, setup instructions will be sent to your email.
             </p>
           </div>
         </div>
@@ -73,7 +153,7 @@ export default function PaymentModal({ isOpen, onClose, selectedPackage }: Payme
         <div className="flex gap-3">
           <Button
             variant="outline"
-            onClick={onClose}
+            onClick={handleClose}
             className="flex-1"
             data-testid="button-cancel-payment"
           >
